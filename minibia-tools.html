@@ -8418,6 +8418,10 @@ function routeUpdateLink() {
   box.value = routeState.points.length ? routeLink() : "";
 }
 function routeChanged() {
+  // Found walks start at the hunt route's first point (and the ways up are
+  // counted after its points), so any change to the route means finding
+  // them again (the Rotation tab does it by itself). Cancels a search too.
+  if (rot.res || rot.msg) { rot.gen++; rot.res = null; rot.msg = ""; }
   routeUndoButton();
   routeRenderList();
   botRenderMessages();
